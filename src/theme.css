@@ -1,0 +1,22 @@
+/*
+ * Палитра подсветки mkon — часть модуля языка, а не темы приложения.
+ * MkonEditor подключает этот файл сам, в my-ui-presets.scss его больше нет.
+ *
+ * Цвета зависят от `color-scheme`, который выставляют темы приложения
+ * (theme-light / theme-dark / theme-system в my-ui-presets):
+ * light-dark() сам выберет нужный вариант, без дублирования @media и классов.
+ * Если color-scheme нигде не задан, используется светлый вариант.
+ */
+:root {
+    --mkon-key: light-dark(#0b5ed7, #7cb7ff);
+    --mkon-string: light-dark(#1a7f37, #7ee787);
+    --mkon-number: light-dark(#b45309, #f0b76b);
+    --mkon-date: light-dark(#0f766e, #56d4c4);
+    --mkon-constant: light-dark(#8250df, #d2a8ff);
+
+    --mkon-comment: var(--text-muted, light-dark(#6c757d, #868e96));
+    --mkon-punct: var(--text-secondary, light-dark(#495057, #adb5bd));
+    --mkon-error: var(--error, light-dark(#d13438, #ff6b6b));
+
+    --mkon-selection: light-dark(rgba(13, 110, 253, 0.22), rgba(59, 130, 246, 0.32));
+}

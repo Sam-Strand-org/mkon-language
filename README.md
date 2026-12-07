@@ -13,6 +13,7 @@ src/
   options.schema.json       единственное объявление опций форматирования
   format.js                 formatMkon / validateMkon / resolveFormatOptions
   language-configuration.json  скобки, комментарии, auto-close (VS Code и Monaco)
+  theme.css                 палитра подсветки (--mkon-*), зависимая от color-scheme
   vscode.js                 токены → SemanticTokens для расширения
 ```
 
@@ -43,7 +44,10 @@ validateMkon(text) // [{ reason, offset, line, column }]
 import { tokenize, TOKEN_CLASS } from 'mkon-language'
 ```
 
-Готовый компонент — `MkonEditor` в `my-ui-presets`.
+Готовый компонент — `MkonEditor` в `my-ui-presets`. Палитра подсветки лежит в
+`mkon-language/theme.css` и подключается самим компонентом: цвета объявлены через
+`light-dark()` и следуют `color-scheme` темы приложения (в `my-ui-presets.scss`
+их больше нет).
 
 ## VS Code
 

@@ -12,7 +12,8 @@
     "./format": "./src/format.js",
     "./vscode": "./src/vscode.js",
     "./options.schema.json": "./src/options.schema.json",
-    "./language-configuration.json": "./src/language-configuration.json"
+    "./language-configuration.json": "./src/language-configuration.json",
+    "./theme.css": "./src/theme.css"
   },
   "files": [
     "src"
