@@ -2,7 +2,7 @@
   "name": "mkon-language",
   "version": "0.1.0",
   "description": "Язык mkon как данные: токенизатор подсветки, опции форматирования, language-configuration",
-  "author": "Саадовский М.К.",
+  "author": "Садовский М.К.",
   "license": "MIT",
   "type": "module",
   "exports": {
