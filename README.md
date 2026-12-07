@@ -87,8 +87,15 @@ context.subscriptions.push(
 }
 ```
 
-Настройки: `contributes.configuration` генерируется из `options.schema.json`
-(или указывает на него), а `getOptions()` больше не перечисляет ключи руками:
+Настройки: `contributes.configuration` в `package.json` генерируется из
+`options.schema.json` скриптом `scripts/prepare.mjs` (запускается в `compile` и
+`package`), а `getOptions()` больше не перечисляет ключи руками.
+
+Ссылку на файл (`"configuration": "./dist/configuration.json"`) VS Code не
+поддерживает — такой манифест роняет регистрацию всех настроек, поэтому блок
+вшивается объектом и сверяется через `pnpm run check:manifest`.
+
+Использование в расширении:
 
 ```js
 import { FORMAT_OPTIONS, resolveFormatOptions } from 'mkon-language'
