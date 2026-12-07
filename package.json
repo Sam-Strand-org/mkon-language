@@ -1,0 +1,26 @@
+{
+  "name": "mkon-language",
+  "version": "0.1.0",
+  "description": "Язык mkon как данные: токенизатор подсветки, опции форматирования, language-configuration",
+  "author": "Саадовский М.К.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./tokenize": "./src/tokenize.js",
+    "./tokens": "./src/tokens.js",
+    "./format": "./src/format.js",
+    "./vscode": "./src/vscode.js",
+    "./options.schema.json": "./src/options.schema.json",
+    "./language-configuration.json": "./src/language-configuration.json"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "mkon": "workspace:*"
+  }
+}

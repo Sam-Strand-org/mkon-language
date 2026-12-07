@@ -1,0 +1,94 @@
+{
+  "title": "mkon Formatter",
+  "type": "object",
+  "properties": {
+    "mkon-vsc.condense": {
+      "type": "integer",
+      "default": 0,
+      "description": "if less than condense, will try to fit objects/arrays onto one line"
+    },
+    "mkon-vsc.bracesSameLine": {
+      "type": "boolean",
+      "default": false,
+      "description": "makes braces appear on the same line as the key name"
+    },
+    "mkon-vsc.emitRootBraces": {
+      "type": "boolean",
+      "default": false,
+      "description": "show braces for the root object"
+    },
+    "mkon-vsc.quotes": {
+      "type": "string",
+      "default": "min",
+      "enum": [
+        "min",
+        "keys",
+        "strings",
+        "all"
+      ],
+      "enumDescriptions": [
+        "no quotes whenever possible",
+        "use quotes around keys",
+        "use quotes around string values",
+        "use quotes around keys and string values"
+      ],
+      "description": "controls how strings are displayed. (setting separator implies 'strings')"
+    },
+    "mkon-vsc.multiline": {
+      "type": "string",
+      "default": "off",
+      "enum": [
+        "std",
+        "no-tabs",
+        "off"
+      ],
+      "enumDescriptions": [
+        "strings containing \\n are shown in multiline format",
+        "like std but disallow tabs",
+        "show in JSON format"
+      ],
+      "description": "controls how multiline strings are displayed. (setting quotes implies 'off')"
+    },
+    "mkon-vsc.separator": {
+      "type": "boolean",
+      "default": false,
+      "description": "output a comma separator between elements"
+    },
+    "mkon-vsc.space": {
+      "type": [
+        "number",
+        "string"
+      ],
+      "default": "auto",
+      "description": "specifies the indentation of nested structures. If it is a number, it will specify the number of spaces to indent at each level. If it is a string (such as '\\t' or ' '), it contains the characters used to indent at each level. If it is 'auto', will use current editor's indents"
+    },
+    "mkon-vsc.eol": {
+      "type": "string",
+      "default": "auto",
+      "description": "specifies the EOL sequence. If it is 'auto', will use current editor's endOfLine"
+    },
+    "mkon-vsc.colors": {
+      "type": "boolean",
+      "default": false,
+      "description": "output ascii color codes"
+    },
+    "mkon-vsc.serializeDeterministically": {
+      "type": "boolean",
+      "default": false,
+      "description": "when serializing objects into mkon, order the keys based on their UTF-16 code units order"
+    },
+    "mkon-vsc.quoteChar": {
+      "type": "string",
+      "default": "\"",
+      "enum": [
+        "\"",
+        "'"
+      ],
+      "enumDescriptions": [
+        "use double quotes for quoted keys and strings",
+        "use single quotes for quoted keys and strings"
+      ],
+      "description": "controls which quote character is used when quoting. escaping follows the chosen character"
+    }
+  }
+}
