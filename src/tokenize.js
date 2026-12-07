@@ -74,13 +74,13 @@ export function tokenize(source) {
         const q = text[i]
 
         if (q === "'" && text.startsWith("'''", i)) {
-            const end = text.indexOf("'''", i + 3)
+            const end = mlEnd(text, i + 3)
             if (end < 0) {
                 i = n
                 push('error', start, i)
                 return
             }
-            i = end + 3
+            i = end
             push('string', start, i)
             return
         }
@@ -110,9 +110,9 @@ export function tokenize(source) {
         if (c === '"' || c === "'") {
             let j = pos
             if (c === "'" && text.startsWith("'''", pos)) {
-                const end = text.indexOf("'''", pos + 3)
+                const end = mlEnd(text, pos + 3)
                 if (end < 0) return -1
-                j = end + 3
+                j = end
             } else {
                 j++
                 let closed = false
@@ -292,14 +292,38 @@ function isPairSeparator(text, i) {
     return false
 }
 
+/**
+ * Индекс сразу после закрывающих ''' (или -1).
+ *
+ * Симметрично парсеру (mkon-js/src/parse.js, mlString): в цепочке из четырёх
+ * и более кавычек разделитель забирает ПОСЛЕДНИЕ три, а лишние принадлежат
+ * содержимому — иначе ''''hello'''' подсвечивалось бы с «висящей» кавычкой.
+ * Для формы, где перед цепочкой на строке только пробелы, поведение прежнее.
+ *
+ * @param {string} text
+ * @param {number} from индекс сразу после открывающих '''
+ * @returns {number}
+ */
+function mlEnd(text, from) {
+    const end = text.indexOf("'''", from)
+    if (end < 0) return -1
+
+    const lineStart = text.lastIndexOf('\n', end - 1) + 1
+    if (text.slice(lineStart, end).trim() === '') return end + 3
+
+    let shifted = end
+    while (text.charAt(shifted + 3) === "'") shifted++
+    return shifted + 3
+}
+
 function quotedKeyFollows(text, j) {
     const q = text[j]
     const n = text.length
 
     if (q === "'" && text.startsWith("'''", j)) {
-        const end = text.indexOf("'''", j + 3)
+        const end = mlEnd(text, j + 3)
         if (end < 0) return false
-        j = end + 3
+        j = end
     } else {
         for (j++; ; j++) {
             if (j >= n || text[j] === '\n' || text[j] === '\r') return false

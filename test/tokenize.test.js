@@ -57,6 +57,18 @@ test('кавычки, экранирование и многострочные �
     )
 })
 
+test('цепочка из 4+ кавычек: разделитель забирает последние три', () => {
+    assert.deepEqual(
+        kinds("a: ''''hello''''"),
+        ['key:a', 'punct::', "string:''''hello''''"]
+    )
+    assert.deepEqual(
+        kinds("a: '''''hello'''''"),
+        ['key:a', 'punct::', "string:'''''hello'''''"]
+    )
+    assertCoverage("a: ''''hello''''")
+})
+
 test('массивы', () => {
     assert.deepEqual(
         kinds('list: [a, 1, "q"]'),
